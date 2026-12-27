@@ -1,0 +1,53 @@
+import os; H=os.path.dirname(os.path.abspath(__file__))+'/'; os.makedirs('/tmp/mob',exist_ok=True)
+exec(open(H+'phone_base.py').read())
+ok=[0,0]
+def chk(n,c,i=''):
+    ok[0 if c else 1]+=1
+    if not c: print('FAIL',n,i)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
+    phtml=html; html=rd('src/window.html').replace('/*CSS*/',rd('src/window.css')+rd('src/lookup.css')).replace('/*JS*/',rd('src/window.js')+rd('src/lookup.js')).replace('__FONT__',rd('assets/inter.b64').strip()).replace('__KEY__','k')
+    g=page(b); J=g.evaluate; W=g.wait_for_timeout; rows=lambda:g.locator('.lo .lr').count(); ct=lambda:int(g.inner_text('.lct').split()[0]); D=LKA[0]; P=lambda n:next(k for k,x in enumerate(D['perks']) if x[0]==n)
+    can=lambda x:x['o']!=0
+    g.click('#lb'); W(500); chk('opens',g.is_visible('#lk') and not g.is_visible('#main') and rows()==60,rows()); chk('count',ct()==sum(map(can,D['guns'])),ct())
+    chk('ranked',J('document.querySelector(".lr .lrk").textContent')=='#1'); g.screenshot(path='/tmp/mob/l1.png')
+    g.fill('#lpi','slide'); W(150); g.screenshot(path='/tmp/mob/l2.png'); g.keyboard.press('Enter'); W(250); chk('perk picked with Enter',g.locator('.lc').count()==1 and 'Slideshot' in g.inner_text('.lch'),g.inner_text('.lch'))
+    s=P('Slideshot'); chk('one perk count',ct()==sum(1 for x in D['guns'] if can(x) and any(s in c for c in x['p'])),ct())
+    g.fill('#lpi','precision inst'); W(150); g.locator('.lpk [data-l=pick]').first.click(); W(250); q=P('Precision Instrument')
+    two=[x for x in D['guns'] if can(x) and any(s in a and q in d for i,a in enumerate(x['p']) for j,d in enumerate(x['p']) if i!=j)]; chk('two perks together',ct()==len(two),(ct(),len(two)))
+    chk('perk explained',g.is_visible('.lp') and 'Precision Instrument' in g.inner_text('.lp')); g.fill('#lpi','opening shot'); W(150); sug=J('[...document.querySelectorAll(".lpk [data-l=pick]")].map(e=>+e.dataset.v)'); g.screenshot(path='/tmp/mob/l3.png'); g.keyboard.press('Escape'); W(80); chk('Escape closes the list',not g.is_visible('.lpk') and g.is_visible('#lk')); g.fill('#lpi',''); g.keyboard.press('Escape'); chk('still open',g.is_visible('#lk'))
+    g.click('#lk .lmd [data-l=mode][data-v="1"]'); W(200); r=[x['r'][1][0] if x['r'][1] else 1e9 for x in two]; chk('PvP order',J('document.querySelector(".lr .lrk").textContent')==f'#{min(r)}'); 
+    g.select_option('[data-f="t"]','Hand Cannon'); W(200); chk('type filter',ct()==sum(x['t']=='Hand Cannon' for x in two)); g.locator('.lo .lr').first.click(); W(500); name=g.inner_text('.ld .head strong'); chk('details',g.is_visible('.wy') and g.locator('.pk').count()>10,name); chk('searched perks prefilled','Slideshot' in g.inner_text('.lfm') and 'Precision Instrument' in g.inner_text('.lfm'),g.inner_text('.lfm')); g.screenshot(path='/tmp/mob/l4.png')
+    g.click('[data-l=farm]'); W(400); chk('farm act',acts[-1]=={'do':'farm','name':acts[-1]['name'],'perks':acts[-1]['perks']} and set(acts[-1]['perks'])=={'Slideshot','Precision Instrument'},acts[-1]); chk('button flips','Remove' in g.inner_text('[data-l=farm]')); chk('list badge',g.inner_text('.vw .lfn')=='1')
+    g.locator('.pr').nth(0).click(); W(150); g.locator('.pn').nth(3).click(); W(200); chk('perk opens',g.locator('.px').count()==1); J('document.querySelector(".li").scrollTop=700'); W(200); g.screenshot(path='/tmp/mob/l5.png')
+    g.locator('.pa').nth(1).click(); W(100); chk('keeps its place',J('document.querySelector(".li").scrollTop')>=690)
+    g.click('.lx'); W(150); chk('closes',J('LK.open') and not g.is_visible('.ld .head')); g.click('.lcl'); W(200); chk('clear',ct()==sum(map(can,D['guns'])))
+    J('document.querySelector(".lr0").scrollTop=1e6'); W(300); chk('more rows',rows()>=120,rows()); g.click('.lhd'); W(200); chk('shows unobtainable',ct()==len(D['guns']))
+    g.fill('#lq','zzzz'); W(250); chk('empty state','Nothing matches' in g.inner_text('.lo')); g.locator('.lo button').click(); W(200); chk('clear from empty',ct()==len(D['guns']))
+    for k,f in [('e','Void'),('a','Special'),('c','Overload')]: g.select_option(f'[data-f="{k}"]',f); W(80)
+    chk('three filters',ct()==sum(x['e']=='Void' and x['a']=='Special' and x['c']=='Overload' for x in D['guns'])); g.click('.lcl')
+    owned=next(i for i in st['items'] if i['w'] and i['l']=='v' and any(i['h'] in x['tw'] for x in D['guns'])); J(f'LK.toggle(true)'); g.fill('#lq',owned['n']); W(250); g.locator('.lo .lr').first.click(); W(400)
+    hh=next(x['h'] for x in D['guns'] if owned['h'] in x['tw']); g.locator(f'.lo .lr[data-v="{hh}"]').click() if g.locator('.ld .head').count()==0 or J('+document.querySelector(".lr.on")?.dataset.v')!=hh else None; W(400); chk('owned copies',g.locator('.lkm .t').count()==sum(i['h'] in next(x['tw'] for x in D['guns'] if x['h']==hh) for i in st['items'])); g.screenshot(path='/tmp/mob/l6.png')
+    g.locator('.lkm .t').first.click(); W(400); chk('goes to the copy',not g.is_visible('#lk') and g.is_visible('#side .verdict') and J('by[sel].n')==owned['n'])
+    g.click('#lb'); W(200); g.click('.vw [data-v=armor]'); W(200); chk('armor list',ct()==2); g.locator('.lo .lr').first.click(); W(200); g.screenshot(path='/tmp/mob/l7.png'); chk('armor page','2 pieces' in g.inner_text('.ld'))
+    # it drops
+    f=st['farm'][0]; f['hit']=owned['id']; rq=len(acts); J('load(true)'); W(700); chk('told once','It dropped' in g.inner_text('#toast') and acts[-1]['do']=='farm_told'); chk('badge on Search',g.inner_text('#lb i')=='1'); J('load(true)'); W(500); chk('not told again',sum(a['do']=='farm_told' for a in acts)==1)
+    g.click('.vw [data-v=farm]'); W(200); g.screenshot(path='/tmp/mob/l8.png'); g.click('.fr [data-l=unfarm]'); W(400); chk('removed',not st['farm'] and 'empty' in g.inner_text('.lo')); g.locator('#toast button').last.click(); W(400); chk('undo',len(st['farm'])==1)
+    g.keyboard.press('Escape'); W(150); chk('Escape leaves',not g.is_visible('#lk')); chk('tabs right',g.get_attribute('#tab [data-v="1"]','aria-pressed')=='true' and g.get_attribute('#lb','aria-pressed')=='false'); g.click('#lb'); W(150); g.click('#tab [data-v=""]'); W(250); chk('to armor',not g.is_visible('#lk') and not J('tab')); chk('no page errors',not g.errs,g.errs)
+    st['update']={'version':'9.9.9','notes':''}; J('load(true)'); W(600); chk('says needs an update',g.inner_text('#sync')=='Needs an update' and g.is_visible('#up'),g.inner_text('#sync')); g.screenshot(path='/tmp/mob/l9.png'); st['update']=None; J('load(true)'); W(600); chk('up to date again',g.inner_text('#sync')=='Up to date',g.inner_text('#sync'))
+    t=J('(async()=>{LK.toggle(true);await new Promise(r=>setTimeout(r,200));document.querySelector(".vw [data-v=guns]").click();const i=document.querySelector("#lq"),t=performance.now();for(let k=0;k<10;k++){document.querySelector(`.lmd [data-v="${k%2}"]`).click()}return(performance.now()-t)/10})()'); print('redraw ms',round(t,1)); chk('fast',t<40,t)
+    J('LK.toggle(true)'); W(200); g.fill('#lq','rose'); W(200); g.locator('.lo .lr').first.click(); W(400); g.locator('.ld summary').first.click(); J('rev="";load(true)'); W(600); chk('numbers stay open',J('document.querySelector(".ld details").open'))
+    g.fill('#lq',''); g.fill('#lpi','slideshot'); W(150); g.keyboard.press('Enter'); W(200); LKA[0]['perks'].insert(0,['Zzz','','t',7]); LKA[0]['guns']=[{**x,'p':[[k+1 for k in c] for c in x['p']],'r':[r and [r[0],r[1],r[2],r[3] and [k+1 for k in r[3]]] for r in x['r']]} for x in LKA[0]['guns']]
+    st['pop']='2027-01-01'; J('load(true)'); W(900); chk('perks survive','Slideshot' in g.inner_text('.lch') and ct()>50,g.inner_text('.lch')); chk('new numbers refetch',g.locator('.lo .lr').count()>0 and not g.errs,g.errs); J('0'); g.click('.lcl'); W(100)
+    so=[1]; g.route('**/state*',lambda r:r.fulfill(json={'signin':True,'invited':False,'said':'','version':'0.13.0'}) if so[0] else r.fallback()); J('load(true)'); W(600); chk('signs out: button in view',g.is_visible('#si') and not g.is_visible('#lk')); so[0]=0; J('load(true)'); W(700); chk('back in',g.is_visible('#list .t')); g.click('#lb'); W(500); chk('search again',g.is_visible('.lo .lr')); chk('errors after sign out',not g.errs,g.errs)
+    for w in(1366,1100): 
+        h=page(b,w,768); h.click('#lb'); h.wait_for_timeout(400); h.locator('.lo .lr').nth(2).click(); h.wait_for_timeout(400); h.screenshot(path=f'/tmp/mob/lw{w}.png'); chk(f'{w} fits',h.evaluate('document.documentElement.scrollWidth<=innerWidth&&document.querySelector(".lr0").scrollWidth<=document.querySelector(".lr0").clientWidth'))
+    html=phtml; st['farm']=[]
+    for w,hh in((412,892),(360,640)):
+        m=phone(b,w,hh); J=m.evaluate; W=m.wait_for_timeout; m.tap('#tabs [data-tab=search]'); W(500); chk('phone opens',m.is_visible('#lk') and not m.is_visible('#main') and not m.is_visible('#who')); m.screenshot(path=f'/tmp/mob/m1_{w}.png')
+        m.fill('#lpi','slideshot'); W(200); m.screenshot(path=f'/tmp/mob/m2_{w}.png'); m.locator('.lpk [data-l=pick]').first.tap(); W(300); m.tap('.lft'); W(200); m.screenshot(path=f'/tmp/mob/m3_{w}.png'); m.tap('.lft'); m.locator('.lo .lr').first.tap(); W(500); m.screenshot(path=f'/tmp/mob/m4_{w}.png'); chk('phone details',m.is_visible('.ld .wy')); J('document.querySelector(".li").scrollTop=900'); W(200); m.screenshot(path=f'/tmp/mob/m5_{w}.png')
+        chk('phone width',J('document.querySelector("#lk").scrollWidth<=innerWidth&&document.querySelector(".li").scrollWidth<=document.querySelector(".li").clientWidth')); small=J('[...document.querySelectorAll("#lk button,#lk input,#lk select")].filter(e=>e.offsetParent&&(e.offsetHeight<40||e.offsetWidth<40)).map(e=>[e.className,e.dataset.l,e.offsetWidth,e.offsetHeight]).slice(0,6)'); chk('touch sizes',not small,small)
+        J('PHONE.back()'); W(300); chk('back closes details',J('!document.querySelector("#lk").classList.contains("one")&&PHONE.view=="search"')); J('document.querySelector("#lk").scrollTop=1e6'); W(300); chk('phone more rows',m.locator('.lo .lr').count()>60); J('PHONE.back()'); W(200); chk('back leaves',J('PHONE.view=="char"') and not m.is_visible('#lk'))
+        J('PHONE.go("search")'); W(300); so[0]=1; m.route('**/state*',lambda r:r.fulfill(json={'signin':True,'invited':False,'said':'','version':'0.13.0'}) if so[0] else r.fallback()); J('load(true)'); W(600); chk('phone sign-in in view',m.is_visible('#si')); so[0]=0; J('load(true)'); W(700); chk('phone back in',m.is_visible('#list .t') and m.is_visible('#who')); m.tap('#tabs [data-tab=search]'); W(500); chk('phone search again',m.is_visible('.lo .lr'))
+        chk('phone errors',not m.errs,m.errs)
+print('%d passed, %d failed'%tuple(ok))

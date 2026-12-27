@@ -1,0 +1,20 @@
+1 ICON "assets/vaultline.ico"
+1 VERSIONINFO
+FILEVERSION 0,14,2,0
+PRODUCTVERSION 0,14,2,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "FileDescription", "Vaultline"
+      VALUE "ProductName", "Vaultline"
+      VALUE "FileVersion", "0.14.2"
+      VALUE "OriginalFilename", "Vaultline.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

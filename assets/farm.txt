@@ -1,0 +1,355 @@
+# Where guns and armor come from. Checked 2026-12-25 against game version 245114 (after update 9.7.0).
+# [pools]: Bungie's own lists. Each activity's Attunement menu, and what each vendor can focus. A * needs a Cipher.
+# [how]: id | drops now (1), can't be got (0) or not sure (?) | title | what to do. Written from Bungie's 9.7.0 patch notes; lines
+#        marked ~ come from players, not Bungie.
+# [match]: the start or a part of Bungie's own source line -> how
+[pools]
+world: Steelfeather Repeater; Perfect Paradox; Red Tape; Liturgy; Nox Perennial V; Chroma Rush; Infinite Paths 8; Temptation's Hook; Heliocentric QSc; Death Adder; Brass Attacks; Gridskipper; Trendsetter; Inbound Surveillance
+dist: DECATUR 02; TAHOMA 01; IRONWOOD 03; DIABLERETS 06; ALLEN 05; DEADHORSE 04
+solo: Chain of Command; Cry Mutiny; Fair Judgment; Last Rite; Veles-X; Perfect Pitch; Chivalric Fire; Ascendancy; Reckless Endangerment; Ecliptic Distaff; Malediction; Resounding
+fire: Convened Recurve; Punching Out; Prolonged Engagement; Nightshade; Nameless Midnight; Cynosure; Service Revolver; Main Ingredient; Positive Outlook; Aurora Dawn
+arena: The Ringing Nail; The Spiteful Fang; Tatara Gaze; Kindled Orchid; Stryker's Sure-Hand; Hammerhead; Blast Furnace; No Feelings; Bellowing Giant; Tempered Dynamo
+pinn: Ouster Engine; Whatchamacallit; Salvager's Salvo; Null Composure; Adored; Mint Retrograde; The Palindrome; Lotus-Eater; The Slammer; D.F.A.; The Hothead
+cruc: The Helmsman; Joxer's Longsword; Better Devils; Unending Tempest; Randy's Throwing Knife; Autumn Wind; Out of Bounds; Sorrow's Verse; Survivor's Epitaph; The Keening; Frozen Orbit; Qua Vinctus IV
+trials: The Messenger; Willful Hamartia; The Summoner; The Scholar; Sola's Scar; Aisha's Care; Exalted Truth; Keen Thistle; The Inquisitor; Igneous Hammer; Shayura's Wrath; Eye of Sol; Exile's Curse; Tomorrow's Answer
+iron: Felwinter's Lie; The Forward Path; The Time-Worn Spire; The Wizened Rebuke; Crimil's Dagger; Gunnora's Axe; Reghusk's Pledge; Multimach CCX; Finite Impactor; Occluded Finality; Point of the Stag; Roar of the Bear; Pressurized Precision; Lethal Abundance
+gambit: Gnawing Hunger; Hush; 21% Delirium; Bad Omens; Trust; Sole Survivor; Spare Rations; Doomsday; Last Man Standing; Bug-Out Bag; Bygones; Python
+ons: The Recluse; Hung Jury SR4; Succession; The Mountaintop; Falling Guillotine; Forbearance; Luna's Howl; Edge Transit; Elsie's Rifle; Midnight Coup
+srl: Vikala SMG4; Veillantif-D; Crux Celeritas IV; Snipehunt Mk. 47; Accelerando-42; Terciopelo-4bl
+banshee: Steelfeather Repeater; Chroma Rush; Nox Perennial V; Liturgy; Infinite Paths 8; Gridskipper; Red Tape; Perfect Paradox; Heliocentric QSc; Brass Attacks; Death Adder; Temptation's Hook; Trendsetter; Inbound Surveillance; Aurvandil FR6; Maahes HC4; Watchful Eye; Cold Denial; Ogma PR6; Patron of Lost Causes; Live Fire; Glissando-47; Admetus-D; Ded Gramarye IV; Insurmountable; Abyssal Edge; Monody-44; Motif-41; Hawthorne's Field-Forged Shotgun; Eighty-Six; Drang; MIDA Mini-Tool; Haliaetus; Ahab Char; Jurisprudent; Faustus Decline; Shoreline Dissident
+zavala: Positive Outlook; Main Ingredient; Service Revolver; Nightshade; Cynosure; Nameless Midnight; Punching Out; Prolonged Engagement; Convened Recurve; Aurora Dawn; The Last Dance; The Third Axiom; Empty Vessel; Spoiler Alert; Xenoclast IV; Fortissimo-11; Origin Story; Nox Sidereal IV; Psi Aeterna IV; Evening SI4; Something Something; Unfall; Mercury-A; Boomslang-4fr; Qua Nilus II; The Hothead*; D.F.A.*; The Slammer*; Lotus-Eater*; The Palindrome*; Mint Retrograde*; Adored*; Null Composure*; Salvager's Salvo*; Whatchamacallit*; Ouster Engine*; Shadow Price*; Loaded Question*; PLUG ONE.1*; Rake Angle*; Wild Style*; Wendigo GL3*; Warden's Law*; Scintillation*; Cruel Mercy*; Mindbender's Ambition*; Buzzard*; Uzume RR4*; Duty Bound*; A Good Shout*; Sarpedon-D*; Horror's Least*; Oxygen SR3*; Forced Memorializer*; Seraphine Haze*; Pre Astyanax IV*; Lionfish-4fr*; Theodolite*; Outrageous Fortune*; The Ringing Nail*; The Spiteful Fang*; Tempered Dynamo*; Kindled Orchid*; Hammerhead*; Blast Furnace*; Bellowing Giant*; No Feelings*; Tatara Gaze*; Stryker's Sure-Hand*; Fair Judgment; Resounding; Ecliptic Distaff; Cry Mutiny; Malediction; Chain of Command; Veles-X; Ascendancy; Last Rite; Reckless Endangerment; Perfect Pitch; Chivalric Fire
+shaxx: Solemn Lie*; Redrix's Estoc*; Deadlock*; The Riposte*; Belisarius-D*; Mercurial Overreach*; Rose*; Peculiar Charm*; Solemn Remembrance*; Joxer's Longsword; Better Devils; Unending Tempest; Randy's Throwing Knife; Autumn Wind; Out of Bounds; Sorrow's Verse; Survivor's Epitaph; The Keening; Frozen Orbit; The Helmsman; Qua Vinctus IV; Retrofuturist; Anonymous Autumn; Last Perdition; Riptide; Mos Athanor IV; MIDA Macro-Tool; Pure Recollection; Returned Memory; Stars in Shadow
+saint: Willful Hamartia; The Messenger; The Summoner; The Scholar; Sola's Scar; Aisha's Care; Exalted Truth; Keen Thistle; The Inquisitor; Igneous Hammer; Shayura's Wrath; Eye of Sol; Exile's Curse; Tomorrow's Answer; Reed's Regret; Yesterday's Question; The Martlet; Corundum Hammer; The Immortal; Cataphract GL3; Astral Horizon; Everburning Glitz; Burden of Guilt; Aureus Neutralizer; Auric Disabler; Aisha's Embrace; Unwavering Duty; Forgiveness
+saladin: The Forward Path; Lethal Abundance; Point of the Stag; The Wizened Rebuke; Pressurized Precision; Crimil's Dagger; The Time-Worn Spire; Roar of the Bear; Felwinter's Lie; Gunnora's Axe; Occluded Finality; Multimach CCX; Tusk of the Boar; Frontier's Cry; Archon's Thunder; Riiswalker; Tinasha's Mastery; Peacebond; Allied Demand; The Hero's Burden; Claws of the Wolf; Jorum's Claw; Bite of the Fox; Reghusk's Pledge; Finite Impactor
+drifter: Gnawing Hunger; Hush; 21% Delirium; Bad Omens; Trust; Sole Survivor; Spare Rations; Doomsday; Last Man Standing; Bug-Out Bag; Bygones; Python; Night Watch; Bottom Dollar; Herod-C; Yesteryear; Laser Painter; Breakneck; Backfang; Lonesome
+ghost: The Call; No Hesitation; Someday; Embraced Identity; Pro Memoria; False Idols; Bold Endings; Axial Lacuna
+events: Fortunate Star; Yeartide Apex; Festival Flight; Hushed Whisper; Gunburn; Arcane Embrace; Fimbulwinter Stitch; Permafrost; Mistral Lift; Triple Laureate; The Beacon; Keraunios; Sixth Sense; Hardline Cut; Phoneutria Fera; Ribbontail; Trachinus; Synanceia; King Orfeo; The Heron; Romantic Death; Folded Root; Gizmo Weft; Action Item; Micromort
+[community]
+edz: Battle Scar; Cartesian Coordinate; Last Foray; Nasreddin; Parabellum; Scathelocke
+nessus: Pluperfect; Pyroclastic Flow; Temporal Clause; The Deicide; Trophy Hunter; True Prophecy
+moon: A Fine Memorial; Apostate; Arc Logic; Blasphemer; Dream Breaker; Every Waking Moment; Heretic; Loud Lullaby; Love and Death; Night Terror; One Small Step; Premonition; Tranquility
+cosmo: Seventh Seraph Carbine; Seventh Seraph CQC-12; Seventh Seraph Officer Revolver; Seventh Seraph SAW; Seventh Seraph SI-2; Seventh Seraph VY-7
+europa: Arctic Haze; Biting Winds; Bonechiller; Coriolis Force; Hailing Confusion; High Albedo; Subzero Salvo; Thermal Erosion
+dreaming: Abide the Return; Retold Tale; Sleepless; Tigerspite; Twilight Oath; Vouchsafe; Waking Vigil
+neomuna: Basso Ostinato; Circular Logic; Dimensional Hypotrochoid; Epochal Integration; Iterative Loop; Phyllotactic Spiral; Round Robin; Synchronic Roulette; Volta Bracket
+=throne: Forensic Nightmare
+throne: The Enigma; Empirical Evidence; Red Herring; Come to Pass; Tarnation; Father's Sins; Fel Taradiddle
+renegades: Refurbished A499
+events: Acosmic; Albedo Wing; Compass Rose; Crowning Duologue; Dawn Far Off; Horror Story; Hullabaloo; Mechabre; Rapid Growth; Something New; Stay Frosty; Taraxippos; The Title; Zephyr
+dungeon|"The Shattered Throne" Dungeon: Canis Major; Chrysura Melo; Fractethyst; Vulpecula
+dungeon|"Pit of Heresy" Dungeon: Adamantite; Eyes Unveiled; Psychopomp; Refusal of the Call
+dares: BxR-55 Battler; Half-Truths; Pardon Our Dust; Retraced Path; The Other Half; Wastelander M5
+legacyz: Double-Edged Answer; Luna Regolith III; Pure Poetry; Royal Entry; Strident Whistle; Wicked Sister
+legacys: Blowout; Crisis Inverted; Steel Sybil Z-14; Wishbringer
+legacyd: Albruna-D; Borrowed Time; Crowd Pleaser; Dead Weight; Qua Xaphan V; Servant Leader; Trinary System
+legacyi: Dark Decider; Forge's Pledge; Nature Reclaimed; Razor's Edge; Swarm of the Raven; The Guiding Sight; Warlord's Spear
+listed|Iron Banner: Orewing's Maul; Shining Sphere; Talons of the Eagle; The Fool's Remedy; The Steady Hand
+listed|Banshee-44, Tower: Ammit AR2; Boudica-C; Cantata-57; Enyo-D; Fioritura-59; Fugue-55; Funnelweb; Gallu RR3; Jararaca-3sr; Krait; Lodbrok-C; Lunulata-4b; Palmyra-B; Perses-D; Pizzicato-22; Ragnhild-D; Redback-5si; Snorri FR5; Staccato-46; Syncopation-53; Taipan-4fr; Typhon GL5
+listed|Lost Sectors: Blast Battue; Combined Action; Coronach-22; Geodetic HSm; Hand in Hand; Harsh Language; Irukandji; Marsilion-C; Old Sterling; Psi Hermetic V; Senuna SI6
+listed|Reclamation Engrams: Submersion
+disputed|Nightfall: BrayTech Osprey; Mindbender's Ambition; Silicon Neuroma; The Comedian; The Militia's Birthright; THE SWARM; Undercurrent
+=xurl: A Swift Verdict; The Last Breath; The Long Walk
+xurl: Adverse Possession IX; Boondoggle Mk. 55; Controlling Vision; Cruoris FR4; Crux Termination IV; Eternal Blazon; Incisor; Legato-11; Long Shadow; Marcato-45; Neoptolemus II; Qua Furor V; Ros Arago IV; Suspectum-4fr; The Domino; The Prophet; Unexpected Resurgence; Veleda-F; Whistler's Whim; Yarovit MG4
+lighthouse: Aisha's Care (Adept); Exalted Truth (Adept); Exile's Curse (Adept); Eye of Sol (Adept); Igneous Hammer (Adept); Keen Thistle (Adept); Shayura's Wrath (Adept); Sola's Scar (Adept); The Inquisitor (Adept); The Messenger (Adept); The Scholar (Adept); The Summoner (Adept); Tomorrow's Answer (Adept)
+xura: Incisor (Adept); The Prophet (Adept); Unexpected Resurgence (Adept); Whistler's Whim (Adept)
+maybe: Avalanche; BrayTech Werewolf; Cold Front; Glacioclasm; Judgment (Adept); Jurassic Green; Toil and Trouble
+=dungeon|Sundered Doctrine: Unsworn
+=xurs: Hoosegow; Negative Space; Rapacious Appetite; Widow's Bite
+=dead: IKELOS_HC_v1.0.2; IKELOS_SG_v1.0.2
+=: Trendsetter
+risen: Piece of Mind; Thoughtless
+haunted: Firefright; Without Remorse
+seraph: Judgment of Kelgorath; Retrofit Escapade
+wish: Appetence; Scalar Potential
+raid|"Last Wish" Raid: Chattering Bone
+raid|"Garden of Salvation" Raid: Reckless Oracle
+raid|"King's Fall" Raid: Zaouli's Bane
+=archive: Alethonym; Centrifuse; Dragon's Breath; Ex Diris; Grand Overture; Legend of Acrius; Lodestar; New Land Beyond; New Malpais; Quicksilver Storm; Red Death Reformed; Service of Luzaku; Tessellation; The Manticore; Third Iteration; Trespasser; Verglas Curve; Wicked Implement
+=pass: Turncoat
+=tenet: Fafnir; Heir Apparent
+=mission|Derealize mission: Barrow-Dyad
+=mission|Kell's Fall mission: Slayer's Fang
+=mission|Encore mission: Choir of One
+=mission|Fire and Ice mission: Praxic Blade
+=mission|Heliostat mission: Wolfsbane
+=mission|Vox Obscura mission: Dead Messenger
+=mission|Presage mission: Dead Man's Tale
+=mission|Operation: Seraph's Shield mission: Revision Zero
+=mission|Starcrossed mission: Wish-Keeper
+=mission|AVALON mission: Vexcalibur
+=mission|The Whisper mission: Whisper of the Worm
+=mission|Zero Hour mission: Outbreak Perfected
+=oblation: Cull's Shadow
+=dquest|"Grasp of Avarice" Dungeon: Gjallarhorn
+=dquest|"Pit of Heresy" Dungeon: Xenophage
+=dquest|"The Shattered Throne" Dungeon: Wish-Ender
+=dquest|"Garden of Salvation" Raid: Divinity
+=quest|Beyond Light campaign: No Time to Explain
+=quest|The Witch Queen campaign: Osteo Striga
+=quest|Lodi's quest after The Edge of Fate campaign: Graviton Spike
+=quest|Ghost's quests in the Pale Heart: Ergo Sum; Khvostov 7G-0X; Microcosm
+=quest|Cayde-6's quest in the Pale Heart: Still Hunt
+=quest|Quest from the Drifter: Malfeasance; Salvation's Grip
+=quest|Quest from Variks, Europa: The Lament
+=quest|Quest from Eris Morn, the Moon: Deathbringer
+=quest|Quest from Fynch, Throne World: Edge of Action; Edge of Concurrence; Edge of Intent; Parasite
+=quest|Quest from Nimbus, Neomuna: Deterministic Chaos; Final Warning; Winterbite
+=quest|Quest from Xûr: Forerunner
+=hunt: Cloudstrike
+engram: The Chaperone
+[legacy]
+2job9g 2job9j j7e6tm 1u1kra1 1jh1246 atqj8o 18lrbz6 qgz4iq 1xwr668 dv96j4 1smbsxe e0h7d4 ji13hh 1x7iza8 y2zgjk r777y5 bzw0eu 1h740yn 1fd6v27 a73hyy 11n9m68 1dmu8xc 8z1860 1j772p9 1kuz91c 1i6mkqg 1x2swdy u6b80m
+[xur]
+bwvn03=17 1eizdmr=17 11bv7ll=17 19d0jvx=17 j7z002=17 si20kp=17 1afmh9w=17 tjt9xo=17 1b96whz=17 w6w295=17 ucyg2l=17 6qoqjh=17 l0xb88=17 1oosm6d=17 1nt7zym=17 1o16ttp=17 14knyeq=17 19x23hc=17 g8hmiv=17 18vuwxr=17 p1e52b=17 1euwqg7=17 1l82flt=17 15a74p0=17 erze6h=17 i5hqcm=17 1j5rzer=17 1499wsi=17 8y7jc1=17 1a0ivxw=17 1a0ivxx=17 1a0ivxy=17 157pyd9=17 1gconzs=17 1mtqu6m=17 13xbfh2=17 11kyxoi=17 1lfnrlz=17 1eclcdg=17 42zfd=17 1pwx49c=17 9jug3p=17 1ke0jax=17 dkqiuj=17 lha4b9=17 jl3vb4=17 10ovndc=17 15vgrh9=17 oyioxg=17 rr5ru5=17 iukb6g=17 1sc1dwc=17 1dw6g83=17 1bor2ul=17 t9pz0r=17 hw1404=17 1v996i6=17 1jda438=17 19z17uk=17 v0mqs3=17 1qp2qt=17 1cc4oa1=17 1wc4nsy=17 lfuz37=17 cxa7ut=17 x2lode=17 1oy8f67=17 jt4ecu=17 12vbqmw=17 6tfzbk=17 z5vdu7=17 1xdpeym=17 hhypto=17 10cqbys=17 1qr0h4a=17 v7dj2f=17 16qxw5p=17 14ip2a5=17 12ikwml=17 z8o1yh=17 dnh8n9=17 1r598v0=17 1rcudqi=17 1ap4i6d=17 16zkuip=17 1c6o2jc=17 1xv9anj=17 19ocfvi=17 1c0gyt6=17 1pr4m67=41 11w8hqp=17 peos34=41 1hf1qqx=17 1lmw9nc=41 1hhnn3q=17 4ztr4r=41 1he8r1u=17 1tdm0iv=41 mzm90m=17 5nmu8t=17 bf0evw=17 1jr92yp=17 1jr92yo=17 1jr92yr=17 59lcn6=17 1va517r=23 z86p3l=23 phjsk6=23 11t3zfu=23 1b8sn56=23 1kuqu5j=23 1rl1546=23 m9am2a=23 1o0lvvv=23 dh5mvh=23 un5at0=23 1kgiva7=23 bbr22=23 10itsba=23 m9am2b=23 1xaplf4=23 1mp2oqi=23 1c2tvit=23 1o0lvvu=23 1ydh65k=23 1n7z7np=23 1fynis3=23 1f3cy0t=23 1w7wqdc=23 1izw7ym=23 18ka4kx=23 1qa7fip=23 xt8qvu=23 1shiwgf=23 1mp2oqj=23 oycvoi=23 1fynis2=23 1rs6lc7=23
+[sets]
+zavala: 499993704 3734029045 2751989785 239346083 2461275960 2391762223 1083114430
+shaxx: 2618364783 50540439 2258577662 2947197258 3252452908
+saint: 742845781 2132906400 3259216565
+saladin: 1777208707 305966751
+drifter: 1790308978
+edz: 2554324129
+nessus: 3120219904
+moon: 2250480800
+neomuna: 3283637820
+throne: 2481896422
+ghost: 1625535837
+cosmo: 222121557
+europa: 3090557911
+dreaming: 428813981
+xurarmor: 1083114430 2391762223
+[how]
+world|1|World drops|Attune to it first: Inventory, Accessories, Attunement, World. It's free, and it makes that one gun drop far more often. Then play anything that drops world loot. ~Master Lost Sectors always drop Tier 5.
+dist|1|Distortions|Attune to it under Distortions, then go to the destination that's distorted right now. It changes every hour. Heroic public events there drop loot one tier higher than normal.
+solo|1|Solo Ops|Attune to it under Solo Ops, then run Solo Ops. Grandmaster difficulty and up drops Tier 5, Master drops Tier 4.
+fire|1|Fireteam Ops|Attune to it under Fireteam Ops, then run Fireteam Ops. Grandmaster difficulty and up drops Tier 5, Master drops Tier 4.
+arena|1|Arena Ops|Attune to it under Arena Ops, then run Arena Ops. Grandmaster difficulty and up drops Tier 5, Master drops Tier 4.
+pinn|1|Pinnacle Ops|Attune to it under Pinnacle Ops, then run Pinnacle Ops such as the Exotic missions. Grandmaster difficulty and up drops Tier 5, Master drops Tier 4.
+cruc|1|Crucible Ops|Attune to it under Crucible Ops, then play Crucible. A performance grade of A or better drops Tier 5, B drops Tier 4.
+trials|1|Trials of Osiris|Attune to it under Trials of Osiris, then play Trials while it's open. The Lighthouse chest gives the week's featured gun.
+iron|1|Iron Banner|Attune to it under Iron Banner, then play Iron Banner while it's on. Extra loot from a match is an Iron Banner gun.
+gambit|1|Gambit Ops|Attune to it under Gambit Ops, then play Gambit.
+ons|1|Onslaught|Attune to it under Onslaught, then run Onslaught.
+srl|1|Sparrow Racing League|Attune to it under Sparrow Racing League, then race.
+banshee|1|Banshee-44, Tower|Focus it for 1 Gunsmith Engram. You earn those by ranking him up, and dismantling guns and armor counts toward it.
+zavala|1|Commander Zavala, Tower|Focus it for 1 Vanguard Engram, earned by ranking up with Ops.
+zavala*|1|Commander Zavala, Tower|Focus it for 1 Vanguard Engram and a Vanguard Cipher. Ciphers come from Arena Ops and Pinnacle Ops.
+shaxx|1|Lord Shaxx, Tower|Focus it for 1 Crucible Engram, earned by ranking up in Crucible.
+shaxx*|1|Lord Shaxx, Tower|Focus it for 1 Crucible Engram and a Crucible Cipher. Ciphers come from Competitive Crucible.
+comp|1|Competitive Crucible|Play Competitive. The weekly reward comes from a pool with this gun in it, and it earns the Crucible Ciphers to focus it.
+saint|1|Saint-14, Tower|Focus it for 1 Trials Engram, earned by ranking up in Trials of Osiris.
+saladin|1|Lord Saladin, Tower|Focus it with an Iron Cipher, earned by finishing Iron Banner matches. He's only there while Iron Banner is on.
+drifter|1|The Drifter, Tower|Focus it for 1 Gambit Engram, earned by ranking up in Gambit.
+ghost|1|The Pale Heart|Focus it at Ghost in the Pale Heart for 1 Pale Heart Engram, earned by playing there.
+events|1|Event engrams, Tower|Buy event engrams from the Tenet of Bravery at the monument in the Tower courtyard. They cost Legendary Marks, which you earn from Monument of Triumph Triumphs. The seasonal events themselves don't run anymore. ~2 Marks each, with no limit.
+xur|1|Xûr, Tower Bazaar|Xûr sells it when it's in his rotation, for {n} Strange Coins. He's in the Tower on weekends, and his stock changes each week.
+xurarmor|1|Xûr, Tower Bazaar|Xûr sells pieces of this set when they're in his weekend stock.
+raid|1|{s}|Run this raid. In weeks when it's featured, encounters drop craftable guns or Tier 5 armor and you can farm it with no limit. In other weeks there's only a chance at the gun, and armor is Tier 3. Master drops Tier 5 armor any week.
+dungeon|1|{s}|Run this dungeon. In weeks when it's featured, encounters drop Tier 5 guns and armor and you can farm it with no limit. In other weeks it drops Tier 3, or Tier 5 on Master.
+edz|1|EDZ|Do public events in the EDZ, and make them Heroic. When the EDZ is distorted, they drop loot one tier higher.
+nessus|1|Nessus|Do public events on Nessus, and make them Heroic. When Nessus is distorted, they drop loot one tier higher.
+moon|1|The Moon|Do public events on the Moon, and make them Heroic. When the Moon is distorted, they drop loot one tier higher.
+dreaming|1|The Dreaming City|Do public events and activities in the Dreaming City. When it's distorted, public events drop loot one tier higher.
+europa|1|Europa|Do public events on Europa, and make them Heroic. When Europa is distorted, they drop loot one tier higher. Variks can also help with Europa gear.
+cosmo|1|The Cosmodrome|Do public events in the Cosmodrome, and make them Heroic. When it's distorted, they drop loot one tier higher.
+throne|1|Savathûn's Throne World|Do public events and activities in the Throne World. When it's distorted, public events drop loot one tier higher. Craftable guns stop dropping there once you have every pattern.
+neomuna|1|Neomuna|Do public events and Terminal Overload on Neomuna. Craftable guns stop dropping there once you have every pattern.
+paleheart|1|The Pale Heart|Play in the Pale Heart. Craftable guns stop dropping there once you have every pattern.
+kepler|1|Kepler|Play activities and public events on Kepler.
+risen|1|Vox Obscura mission|Launch Vox Obscura under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the season it came from. ~Two guns from that season every run.
+haunted|1|Presage mission|Launch Presage under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the season it came from. ~Two guns from that season every run.
+seraph|1|Operation: Seraph's Shield mission|Launch it under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the season it came from. ~Two guns from that season every run.
+defiance|1|AVALON mission|Launch //node.ovrd.AVALON// under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the season it came from. ~Two guns from that season every run.
+wish|1|Starcrossed mission|Launch Starcrossed under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the season it came from. ~Two guns from that season every run.
+echoes|1|Encore mission|Launch Encore under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the episode it came from. ~Two guns from that season every run.
+revenant|1|Kell's Fall mission|Launch Kell's Fall under Pinnacle Ops and turn on the Classic Collector modifier. You need to own the episode it came from. ~Two guns from that season every run.
+pantheon|1|Pantheon|Run Pantheon. Its bosses rotate, and it drops updated raid loot.
+rite|1|Rite of the Nine|Focus it at the Altar of Relativity in the Eternity.
+archive|1|Exotic Archive, Tower|Buy it from the Monument to Lost Lights in the Tower.
+engram|1|Exotic engrams|Open Exotic engrams. They can drop from most activities, and Xûr sells Exotics on weekends.
+exarmor|1|Exotic armor focusing, Tower|Focus Exotic engrams at Master Rahool in the Tower to aim for the piece you want.
+quest|1|{s}|Finish this quest or mission.
+mot|1|Monument of Triumph|Added in the final update. Bungie's data doesn't say more than that.
+renegades|1|Renegades|Play Renegades activities. Spider in the Tharsis Outpost handles its gear.
+bungie|?|{s}|That's Bungie's own note. How it drops today isn't confirmed.
+dares|1|Dares of Eternity|Run Dares of Eternity and open Xûr's chests at the end.
+legacyz|1|Commander Zavala, Tower|Buy it from his legacy focusing for 15,000 Glimmer and 3 Enhancement Cores. It's an older gun without tiers.
+legacys|1|Lord Shaxx, Tower|Buy it from his legacy focusing for 15,000 Glimmer and 3 Enhancement Cores. It's an older gun without tiers.
+legacyd|1|The Drifter, Tower|Buy it from his legacy focusing. It's an older gun without tiers.
+legacyi|1|Lord Saladin, Tower|Buy it from his legacy focusing for 15,000 Glimmer and 3 Enhancement Cores while Iron Banner is on. It's an older gun without tiers.
+listed|1|{s}|blueberries.gg lists this as where it comes from now. Bungie's own data doesn't say.
+disputed|?|{s}|blueberries.gg lists it here, but it isn't in the game's current reward menus.
+xurl|1|Xûr, Tower Bazaar|Players list it in Xûr's rotating weekend stock. Older Legendary guns cost 17 Strange Coins.
+xura|1|Xûr, Tower Bazaar|Players list it in Xûr's rotating weekend stock. Adept versions cost 41 Strange Coins.
+lighthouse|1|Trials of Osiris|Adepts come from the Lighthouse chest. A win streak of three or more makes the first one certain that week.
+maybe|?|Might still drop|It came from a yearly event or an older activity. No list confirms that it still drops.
+pass|1|Rewards Pass|It's in the Season: Lawless Rewards Pass. Bungie says the pass can still be bought.
+tenet|1|Tenet of Bravery, Tower|Get it at the monument in the Tower courtyard.
+mission|1|{s}|Finish this Exotic mission. It always drops this gun.
+oblation|1|Oblation: Bloodline mission|A hidden mission on the Moon. Start The Scarlet Keep strike, and at the last boss look for the locked gate behind her. Finishing it always drops this gun.
+gone|0|Sunset|It came from: {s}. No current list has it, so it can't be earned anymore.
+older|0|Sunset version|A newer version of this gun drops instead. Search its name to see it.
+xurs|1|Xûr, Tower Bazaar|Xûr sells it when it's in his rotation. He's in the Tower on weekends, and his stock changes each week.
+dquest|1|{s}|It's the reward for the Exotic quest that takes you through here.
+hunt|1|Empire Hunts, Europa|It can drop at the end of Empire Hunts. Higher difficulties give a better chance.
+legacy|1|Exotic Archive, Tower|Buy it from Legacy Gear at the Monument to Lost Lights in the Tower for 75,000 or 150,000 Glimmer. It's an older gun without tiers.
+dead|0|Sunset|No current list has it, so it can't be earned anymore.
+none|?|Not confirmed|Bungie's data doesn't say where this drops, and no current list has it. Its light.gg page may have comments from players.
+[match]
+Grandmaster=gone
+Derelict Leviathan=haunted
+Gambit Prime=gone
+Leviathan=gone
+Crown of Sorrow=gone
+Scourge of the Past=gone
+Menagerie=gone
+Black Armory=gone
+Arach Jalaal=gone
+Lakshmi-2=gone
+Executor Hideo=gone
+Io.=gone
+on Mars=gone
+Mercury=gone
+Moon, Titan=gone
+Tangled Shore=gone
+Obelisk=gone
+Seraph Bounties=gone
+Escalation Protocol=gone
+Contact Public Event=gone
+Season of the Undying=gone
+Crimson Days=gone
+Revelry=gone
+Complete Nightfall strike=gone
+Pre-order=gone
+pre-order=gone
+Exotic Archive=archive
+Exotic engrams=engram
+Exotic Armor Focusing=exarmor
+Solo Expert and Master Lost Sectors=exarmor
+Xûr's Treasure Hoard=dares
+Raid=raid
+raid.=raid
+Last Wish=raid
+Dungeon=dungeon
+dungeon=dungeon
+Vesper's Host=dungeon
+Sundered Doctrine=dungeon
+Equilibrium=dungeon
+Rite of the Nine=rite
+Pantheon=pantheon
+Into the Light=ons
+Season of the Risen=risen
+Vox Obscura=risen
+Season of the Haunted=haunted
+Presage=haunted
+Season of the Seraph=seraph
+Seraph's Shield=seraph
+Season of Defiance=defiance
+AVALON=defiance
+Season of the Wish=wish
+Starcrossed=wish
+Episode: Echoes Activities=echoes
+Encore=echoes
+Episode Revenant=revenant
+Revenant Fortress=revenant
+Guardian Games=events
+Dawning=events
+Festival of the Lost=events
+Solstice=events
+Sparrow Racing League=srl
+Solo Ops=solo
+Fireteam Ops=fire
+Arena Ops=arena
+Pinnacle Ops=pinn
+Competitive=comp
+Glory=comp
+Trials=gone
+Iron Banner=gone
+Crucible=gone
+Gambit=gone
+Zavala=gone
+Vanguard=gone
+Banshee-44=gone
+Exploring the Moon=moon
+Altars of Sorrow=moon
+The Moon=moon
+Dreaming City=dreaming
+Europa=europa
+Empire Hunt=europa
+Throne World=throne
+Wellspring=throne
+Neomuna=neomuna
+Terminal Overload=neomuna
+Pale Heart=paleheart
+Kepler=kepler
+in the EDZ=edz
+European Dead Zone=edz
+on Nessus=nessus
+Nessus, Unstable=nessus
+Cosmodrome=cosmo
+Worlds: Distortions=dist
+Monument of Triumph=mot
+Renegades=renegades
+Acquired from Xûr=xurs
+Exotic Quest=quest
+Exotic quest=quest
+Mission=quest
+Triumph=quest
+Events=events
+[tags]
+intothelight=ons
+sparrowracingleague=srl
+events=events
+nightfall=gone:Nightfall
+trials=gone:Trials of Osiris
+crucible=gone:Crucible
+ironbanner=gone:Iron Banner
+gambit=gone:Gambit
+strikes=gone:Vanguard
+lastwish=raid:"Last Wish" Raid
+gardenofsalvation=raid:"Garden of Salvation" Raid
+deepstonecrypt=raid:"Deep Stone Crypt" Raid
+vaultofglass=raid:"Vault of Glass" Raid
+vowofthedisciple=raid:"Vow of the Disciple" Raid
+kingsfall=raid:"King's Fall" Raid
+rootofnightmares=raid:"Root of Nightmares" Raid
+crotasend=raid:"Crota's End" Raid
+salvationsedge=raid:"Salvation's Edge" Raid
+prophecy=dungeon:"Prophecy" Dungeon
+grasp=dungeon:"Grasp of Avarice" Dungeon
+duality=dungeon:"Duality" Dungeon
+spireofthewatcher=dungeon:"Spire of the Watcher" Dungeon
+ghostsofthedeep=dungeon:"Ghosts of the Deep" Dungeon
+warlordsruin=dungeon:"Warlord's Ruin" Dungeon
+vespershost=dungeon:Vesper's Host
+sundereddoctrine=dungeon:Sundered Doctrine
+30th=dungeon:"Grasp of Avarice" Dungeon
+pantheon=pantheon
+riteofthenine=rite
+monumentoftriumph=mot
+renegades=renegades
+pinnacleops=pinn
+revenant=revenant
+echoes=echoes
+haunted=haunted
+heresy=gone:Episode: Heresy
+reclaim=gone:New Territories: Reclaim
+plunder=gone:Season of Plunder
+rasputin=gone:Rasputin armory
+moon=moon
+europa=europa
+dreaming=dreaming
+throneworld=throne
+neomuna=neomuna
+paleheart=paleheart
+edz=edz
+nessus=nessus
+scourgeofthepast=gone:"Scourge of the Past" Raid
+crownofsorrow=gone:"Crown of Sorrow" Raid
+spireofstars=gone:"Spire of Stars" Raid Lair
+leviathan=gone:Leviathan
+blackarmory=gone:Black Armory
+gambitprime=gone:Gambit Prime
+tangled=gone:The Tangled Shore
+mercury=gone:Mercury
+titan=gone:Titan
+io=gone:Io

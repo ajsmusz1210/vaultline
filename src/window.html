@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaultline</title>
+<style>/*CSS*/</style>
+<body>
+<header>
+<div class="who"><h1 id="name">Vaultline</h1><p id="sync" role="status">Loading your gear</p></div>
+<nav id="tab" aria-label="Kind"><button data-v="1" aria-pressed="true">Weapons</button><button data-v="" aria-pressed="false">Armor</button></nav>
+<div class="tools"><button id="up" hidden></button><button id="re">Refresh</button></div>
+</header>
+<div id="left">
+<h2 class="big">Vault</h2>
+<div class="row"><span id="shown">All items</span><span id="cap"></span></div>
+<input id="q" type="search" placeholder="Name, type, perk or Champion" aria-label="Search">
+<button class="sw" id="ov" aria-pressed="false"><span>Show marks</span><i></i></button>
+<div id="marks"><div></div></div>
+<button class="bar" id="bfo" hidden>Build finder</button>
+<div class="row"><span>Filters</span><button id="clear" class="link" hidden>Clear</button></div>
+<button class="bar" id="fo" aria-expanded="false" aria-controls="fp">0 applied</button>
+<div class="row"><label for="so">Sort by</label></div>
+<select class="bar" id="so"><option value="type">Weapon type</option><option value="champ">Champion</option><option value="name">Name</option><option value="power">Power: highest to lowest</option><option value="tier">Gear tier: highest to lowest</option><option value="new">Newest first</option></select>
+<div class="ver"><span id="ver"></span><button id="chk" class="link">Check for updates</button></div>
+</div>
+<main id="main"><div id="list"></div></main>
+<aside id="side" aria-label="Details"></aside>
+<div id="fp" role="dialog" aria-label="Filters" hidden><div id="fc" role="tablist" aria-orientation="vertical"></div><div><div class="row"><span>Filters</span><span id="fn"></span></div><div id="fv"></div></div></div>
+<footer id="keys"></footer>
+<div id="toast" role="alert"></div>
+<script>/*JS*/</script>

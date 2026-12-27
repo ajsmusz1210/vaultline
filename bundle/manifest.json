@@ -1,0 +1,126 @@
+{
+  "manifest_version": "0.3",
+  "name": "vaultline",
+  "display_name": "Vaultline",
+  "version": "0.14.2",
+  "description": "Your live Destiny 2 gear, god rolls, builds and a vault window, for Claude.",
+  "long_description": "Reads your characters and vault straight from Bungie, compares rolls with what players run right now, shows your vault in its own window with marks for PvE, PvP and shard, and remembers your builds. Claude changes nothing in game until you approve a plan.\n\nData: Bungie.net, 48klocs' DIM wish list, Clarity (d2clarity.com), devinamar/d2-perk-popularity. Not affiliated with Bungie.",
+  "author": {
+    "name": "Aiden Smusz"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/vaultline.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/vaultline.exe",
+      "args": [],
+      "env": {
+        "BUNGIE_API_KEY": "${user_config.api_key}",
+        "BUNGIE_CLIENT_ID": "${user_config.client_id}",
+        "BUNGIE_CLIENT_SECRET": "${user_config.client_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Bungie API key",
+      "description": "From your app at bungie.net/en/Application",
+      "sensitive": true,
+      "required": true
+    },
+    "client_id": {
+      "type": "string",
+      "title": "OAuth client ID",
+      "description": "The number on the same page",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "OAuth client secret",
+      "description": "On the same page. Shown when the client type is Confidential",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ]
+  },
+  "tools": [
+    {
+      "name": "status",
+      "description": "Is Vaultline set up, signed in and up to date?"
+    },
+    {
+      "name": "sign_in",
+      "description": "Open Bungie's sign-in page in the player's browser. They approve it themselves; check with `status` afterwards."
+    },
+    {
+      "name": "equipped",
+      "description": "What a character is wearing: weapons, armor with mods, subclass setup, stats and set bonuses. Defaults to the last one played."
+    },
+    {
+      "name": "find_gear",
+      "description": "Search everything the player owns. All filters combine. Weapons show their perk columns."
+    },
+    {
+      "name": "item",
+      "description": "Everything about up to 12 owned items: perks, stats, masterwork, how it compares with what players run now, other copies."
+    },
+    {
+      "name": "weapon",
+      "description": "A weapon whether owned or not: perk pool, best PvE and PvP rolls, what players use, where it drops, and the player's copies."
+    },
+    {
+      "name": "perks",
+      "description": "What perks, mods or exotic traits really do, with tested numbers from Clarity."
+    },
+    {
+      "name": "search_items",
+      "description": "Search every gun and armor set in the game by perk, type or source, with how to get each one"
+    },
+    {
+      "name": "vault_purge",
+      "description": "Which guns to keep and which to shard. At most three copies of a gun stay: a perfect one, a PvE one and a PvP one. Without `mark` it gives the counts."
+    },
+    {
+      "name": "open_app",
+      "description": "Open the Vaultline window on the player's PC: their whole inventory with a switchable overlay that marks PvE, PvP and shard, and buttons to send a gun to a character."
+    },
+    {
+      "name": "add_icon",
+      "description": "Put a Vaultline icon on the player's desktop, only when they ask for one. It opens the window even when Claude is closed, and they can pin it to the taskbar."
+    },
+    {
+      "name": "install_update",
+      "description": "Install the update waiting in Vaultline's updates folder and restart it. Only when the player says so; they can also press Update in the window."
+    },
+    {
+      "name": "guide",
+      "description": "Buildcraft fundamentals as of the final sandbox, and the full parts list of any subclass. Read the topics you need before suggesting a build."
+    },
+    {
+      "name": "plan_change",
+      "description": "Work out a gear change and list every step. Changes nothing. Show the steps to the player and wait for a yes before `apply_change`."
+    },
+    {
+      "name": "apply_change",
+      "description": "Carry out a plan the player has just approved. Works once."
+    },
+    {
+      "name": "recall",
+      "description": "What Vaultline remembers: playstyle, saved builds, farm list (and whether it has dropped), tags and past feedback."
+    },
+    {
+      "name": "remember",
+      "description": "Save something for later chats."
+    },
+    {
+      "name": "forget",
+      "description": "Delete something remembered."
+    }
+  ]
+}

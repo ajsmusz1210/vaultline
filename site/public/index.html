@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vaultline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.55 Inter,"Segoe UI",system-ui,sans-serif;color:#eceae4;background:radial-gradient(90% 70% at 12% 0,#5d4e56,transparent 70%),radial-gradient(80% 70% at 90% 10%,#465064,transparent 70%),#23242c;background-attachment:fixed}
+main{max-width:640px;margin:0 auto;padding:72px 24px 64px}
+h1{font-size:44px;line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.lead{margin:0 0 44px;font-size:19px;color:#cbc8c1}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{counter-increment:n;padding:22px 0 24px 56px;position:relative;border-top:1px solid rgb(255 255 255/.16)}
+li:before{content:counter(n);position:absolute;left:0;top:22px;width:32px;height:32px;display:grid;place-items:center;border:1px solid rgb(255 255 255/.4);font-weight:700}
+h2{font-size:20px;margin:0 0 4px;line-height:1.6}
+p{margin:0 0 14px;color:#cbc8c1}li p:last-child{margin-bottom:0}
+strong{color:#fff}
+.b{display:inline-block;font:inherit;font-weight:700;border:1px solid #ecebe6;background:#ecebe6;color:#17171b;padding:12px 22px;text-decoration:none;cursor:pointer}
+.b:hover{background:#fff}.b.o{background:none;color:#fff;border-color:rgb(255 255 255/.5)}.b.o:hover{border-color:#fff}
+.b:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#l{display:block;width:100%;font:15px/1.4 ui-monospace,Consolas,monospace;color:#fff;background:rgb(0 0 0/.35);border:1px solid rgb(255 255 255/.25);padding:12px;margin:0 0 12px}
+.s{font-size:15px;color:#aeaba4}
+</style>
+<main>
+<h1>Vaultline</h1>
+<p class="lead">See which of your Destiny 2 weapon rolls are worth keeping. For Windows PCs and Android phones.</p>
+<ol>
+<li><h2>Download the app</h2><p id="d"><a class="b" id="g" href="Vaultline.exe" download>Download for Windows</a></p><p class="s" id="v"></p></li>
+<li><h2>Open it</h2><p id="o">Windows shows a blue warning, because this app is made by a player and isn't registered with Microsoft. Press <strong>More info</strong>, then <strong>Run anyway</strong>.</p></li>
+<li><h2>Paste your invite link</h2><p id="w" hidden>In the app, tap <strong>I have an invite link instead</strong>, then paste this.</p><div id="i"><input id="l" readonly aria-label="Your invite link"><button class="b o" id="c">Copy invite link</button></div><p id="n" hidden>Your invite link is the full link your friend sent you. Open that link to copy it here.</p></li>
+<li><h2>Sign in to Bungie</h2><p>Press <strong>Sign in to Bungie</strong> in the app and approve it. You type your password on bungie.net, never here or in the app.</p></li>
+</ol>
+</main>
+<script>
+const $=i=>document.getElementById(i),ok=/^#[\w-]{8,100}$/.test(location.hash);
+if(ok)$("l").value=location.href;else{$("i").hidden=true;$("n").hidden=false}
+addEventListener("hashchange",()=>location.reload());
+$("l").onfocus=e=>e.target.select();
+$("c").onclick=async()=>{let done=true;try{await navigator.clipboard.writeText(location.href)}catch{$("l").focus();$("l").select();done=document.execCommand("copy")}$("c").textContent=done?"Copied":"Press Ctrl+C to copy";setTimeout(()=>$("c").textContent="Copy invite link",2500)};
+const ua=navigator.userAgent;
+if(/Android/.test(ua)){
+  $("w").hidden=!ok;$("g").href="Vaultline.apk";$("g").textContent="Download for Android";$("v").textContent="If your browser asks, choose to keep or download the file.";
+  $("o").textContent="Open the downloaded file. Android asks you to allow installs from your browser, because this app isn't from the Play Store. Allow it, go back, then press Install.";
+}else if(!/Windows/.test(ua)){$("d").hidden=true;$("v").textContent=/iPhone|iPad|Macintosh/.test(ua)?"There's no iPhone, iPad or Mac version yet. Open this link on a Windows PC or an Android phone.":"Open this link on a Windows PC or an Android phone."}
+else fetch("latest.json").then(r=>r.json()).then(h=>$("v").textContent=`Version ${h.version}, ${(h.size/1048576).toFixed(0)} MB`).catch(()=>{});
+</script></html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finishing sign-in</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;background:#121217;color:#eceae4;display:grid;place-content:center;justify-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box;text-align:center}h1{font-size:28px;margin:0 0 8px}p{margin:0 0 18px;max-width:46ch;color:#b9b6ae}a{background:#f2d25a;color:#1d1803;font-weight:700;padding:12px 22px;text-decoration:none}</style>
+<h1>Finishing your sign-in</h1><p id="t">Going back to Vaultline.</p><a id="a" hidden>Go back to Vaultline</a>
+<script>
+// Bungie sends people here. The answer goes on to the Vaultline running on their own PC, and nowhere else.
+const q=new URLSearchParams(location.search),to="http://127.0.0.1:48127/callback?code="+encodeURIComponent(q.get("code")||"")+"&state="+encodeURIComponent(q.get("state")||""),t=document.getElementById("t"),a=document.getElementById("a");
+history.replaceState(null,"",location.pathname);
+if(q.get("state")){a.href=to;setTimeout(()=>{a.hidden=false;t.textContent="If nothing happens, make sure Vaultline is open, then press the button."},2500);location.replace(to)}else t.textContent="Open Vaultline and press Sign in to Bungie to start.";
+</script></html>
