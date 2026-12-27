@@ -47,6 +47,39 @@ impl ApiErr {
     }
 }
 
+/// Every copy keeps well inside Bungie's limits on its own, so a busy moment never gets the app or the player throttled.
+/// Bungie allows about 25 calls a second per player and 2 gear or perk changes a second; this uses at most 10 and
+/// fewer than 2. Shared by every thread in this copy.
+pub mod pace {
+    use std::sync::Mutex;
+    use std::time::{Duration, Instant};
+    pub const CALL: Duration = Duration::from_millis(100);
+    pub const CHANGE: Duration = Duration::from_millis(550);
+    static LAST: Mutex<Option<(Instant, Option<Instant>)>> = Mutex::new(None);
+    /// How long to wait before the next call, and books it.
+    pub fn book(now: Instant, change: bool, last: &mut Option<(Instant, Option<Instant>)>) -> Duration {
+        let (call, ch) = last.unwrap_or((now - CALL, None));
+        let mut at = (call + CALL).max(now);
+        if change {
+            if let Some(c) = ch {
+                at = at.max(c + CHANGE);
+            }
+        }
+        *last = Some((at, if change { Some(at) } else { ch }));
+        at - now
+    }
+    /// Waits for this call's turn. `change` is for anything that moves, equips or changes gear.
+    pub fn wait(change: bool) {
+        if cfg!(test) {
+            return;
+        }
+        let d = book(Instant::now(), change, &mut LAST.lock().unwrap());
+        if !d.is_zero() {
+            std::thread::sleep(d);
+        }
+    }
+}
+
 pub struct Fetched {
     pub etag: String,
     pub reader: Box<dyn Read + Send>,
@@ -76,6 +109,7 @@ impl Http {
         let mut rq = self.agent.get(url);
         if url.starts_with(&self.bungie) && !self.api_key.is_empty() {
             rq = rq.header("X-API-Key", &self.api_key);
+            pace::wait(false);
         }
         if !etag.is_empty() {
             rq = rq.header("If-None-Match", etag);
@@ -105,6 +139,7 @@ impl Http {
         if let Some(t) = token {
             rq = rq.header("Authorization", &format!("Bearer {t}"));
         }
+        pace::wait(false);
         Self::envelope(rq.call())
     }
 
@@ -114,6 +149,7 @@ impl Http {
             .post(format!("{}/Platform{path}", self.bungie))
             .header("X-API-Key", &self.api_key)
             .header("Authorization", &format!("Bearer {token}"));
+        pace::wait(path.contains("/Actions/"));
         Self::envelope(rq.send_json(body))
     }
 
@@ -177,5 +213,31 @@ impl Http {
             v["Message"].as_str().unwrap_or("no reason given").to_string(),
             v["ThrottleSeconds"].as_u64().unwrap_or(0),
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::pace::{book, CALL, CHANGE};
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn calls_stay_inside_bungies_limits() {
+        let t = Instant::now();
+        let mut last = None;
+        // Thirty reads asked for at once go out at most ten a second.
+        let at: Vec<Duration> = (0..30).map(|_| book(t, false, &mut last)).collect();
+        assert_eq!(at[0], Duration::ZERO);
+        assert!(at.windows(2).all(|w| w[1] - w[0] >= CALL));
+        assert!(at.iter().filter(|d| **d < Duration::from_secs(1)).count() <= 10);
+        // Changes asked for at once go out fewer than two a second, and reads still fit between them.
+        let mut last = None;
+        let ch: Vec<Duration> = (0..6).map(|_| book(t, true, &mut last)).collect();
+        assert!(ch.windows(2).all(|w| w[1] - w[0] >= CHANGE));
+        let read = book(t, false, &mut last);
+        assert!(read >= *ch.last().unwrap() + CALL && read < *ch.last().unwrap() + CHANGE);
+        // After a quiet spell nothing waits.
+        let later = t + Duration::from_secs(60);
+        assert_eq!(book(later, true, &mut last), Duration::ZERO);
     }
 }

@@ -1,7 +1,7 @@
 1 ICON "assets/vaultline.ico"
 1 VERSIONINFO
-FILEVERSION 0,14,2,0
-PRODUCTVERSION 0,14,2,0
+FILEVERSION 0,14,3,0
+PRODUCTVERSION 0,14,3,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
@@ -9,7 +9,7 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "Vaultline"
       VALUE "ProductName", "Vaultline"
-      VALUE "FileVersion", "0.14.2"
+      VALUE "FileVersion", "0.14.3"
       VALUE "OriginalFilename", "Vaultline.exe"
     END
   END

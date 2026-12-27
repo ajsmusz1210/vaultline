@@ -368,10 +368,10 @@ impl App {
                     renewed = true;
                     tok = self.auth.token(Some(&tok)).map_err(auth)?;
                 }
-                Err(e) if e.is_throttle() && waits < 3 => {
+                // Bungie says how long to wait. A long wait is passed on rather than slept through.
+                Err(ApiErr::Refused(c, m, s)) if ApiErr::Refused(c, m.clone(), s).is_throttle() && waits < 3 && s <= 10 => {
                     waits += 1;
-                    let s = if let ApiErr::Refused(_, _, s) = e { s } else { 0 };
-                    std::thread::sleep(Duration::from_millis((s * 1000).clamp(500, 10_000)));
+                    std::thread::sleep(Duration::from_millis((s * 1000).max(1000) << (waits - 1)));
                 }
                 r => return r,
             }

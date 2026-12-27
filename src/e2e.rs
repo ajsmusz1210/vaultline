@@ -592,3 +592,15 @@ fn public_site() {
     assert!(url.starts_with("https://www.bungie.net/en/OAuth/Authorize?client_id="), "sign-in goes to Bungie");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The website's big downloads come from GitHub and still arrive whole: `cargo test big_downloads -- --ignored`.
+#[test]
+#[ignore]
+fn big_downloads() {
+    let http = crate::http::Http::new(String::new());
+    let v: serde_json::Value = serde_json::from_reader(http.download(&format!("{}/latest.json", crate::invite::HOME), "").unwrap().unwrap().reader).unwrap();
+    let mut b = vec![];
+    http.download(&format!("{}/Vaultline-{}.update", crate::invite::HOME, v["version"].as_str().unwrap()), "").unwrap().unwrap().reader.read_to_end(&mut b).unwrap();
+    let at = b.iter().position(|c| *c == b'\n').unwrap() + 1;
+    assert_eq!(crate::update::hash(&b[at..]), v["sha256"].as_str().unwrap());
+}

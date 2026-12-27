@@ -1,7 +1,10 @@
 """python3 tools_dev/release.py <exe or apk> <version> "<what's new>" <signing key.pem> [out folder]
-Signs a release and puts everything players get into site/public, plus the .update file for a PC that has no website."""
+Signs a release and puts everything players get into site/public, plus the .update file for a PC that has no website.
+For Windows it also points the website's big downloads at the GitHub release v<version>, so they don't use Netlify's
+bandwidth. Attach Vaultline.exe and the .update file to that release before deploying the site."""
 import hashlib, json, os, re, shutil, sys
 from cryptography.hazmat.primitives.serialization import load_pem_private_key, Encoding, PublicFormat
+REPO = 'ajsmusz1210/vaultline'
 exe, version, notes, pem = sys.argv[1:5]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = sys.argv[5] if len(sys.argv) > 5 else root + '/site/public'
@@ -18,4 +21,10 @@ for f in os.listdir(out):
 open(f'{out}/Vaultline-{"android-" if phone else ""}{version}.update', 'wb').write(json.dumps(h).encode() + b'\n' + b)
 json.dump(h, open(f'{out}/latest{"-android" if phone else ""}.json', 'w'))
 shutil.copyfile(exe, f'{out}/Vaultline.{"apk" if phone else "exe"}')
+if not phone:
+    r = f'{out}/_redirects'
+    keep = [l for l in open(r).read().splitlines() if l.strip() and 'github.com/' not in l]
+    gh = f'https://github.com/{REPO}/releases/download/v{version}'
+    keep += [f'/Vaultline.exe  {gh}/Vaultline.exe  302!', f'/Vaultline-{version}.update  {gh}/Vaultline-{version}.update  302!']
+    open(r, 'w', newline=chr(10)).write(chr(10).join(keep) + chr(10))
 print(version, len(b), h['sha256'][:16], '->', out)
