@@ -68,7 +68,7 @@ pub fn list() -> Value {
         tool("add_icon", false, "Put a Vaultline icon on the player's desktop, only when they ask for one. It opens the window even when Claude is closed, and they can pin it to the taskbar.", json!({}), &[]),
         tool("install_update", false, "Install the update waiting in Vaultline's updates folder and restart it. Only when the player says so; they can also press Update in the window.", json!({}), &[]),
         tool("guide", true, "Buildcraft fundamentals as of the final sandbox, and the full parts list of any subclass. Read the topics you need before suggesting a build.", json!({
-            "topic": s("stats, damage, champions, verbs, classes, building, perks, masterworks, origins, pvp or sources; or a class with an element such as 'warlock void'; or 'warlock exotics'")}), &["topic"]),
+            "topic": s("stats, armor, mods, weapons, ammo, perks, damage, boss, champions, verbs, classes, building, masterworks, origins, pvp or sources; or a class with an element such as 'warlock void'; or 'warlock exotics'")}), &["topic"]),
         tool("plan_change", true, "Work out a gear change and list every step. Changes nothing. Show the steps to the player and wait for a yes before `apply_change`.", json!({
             "changes": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["do"], "properties": {
                 "do": {"type": "string", "enum": ["equip", "equip_build", "move", "lock", "unlock", "set_perk", "equip_loadout", "save_loadout", "gather_junk"]},

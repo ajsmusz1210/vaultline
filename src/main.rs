@@ -48,7 +48,9 @@ fn main() {
     let creds = auth::Creds { client_id: env("BUNGIE_CLIENT_ID"), client_secret: env("BUNGIE_CLIENT_SECRET"), invite: None };
     let _ = desktop::save_keys(&dir, &env("BUNGIE_API_KEY"), &creds);
     desktop::follow(&dir);
-    let app = app::App::new(dir.clone(), env("BUNGIE_API_KEY"), creds);
+    // Without keys in its settings, the extension uses what this PC was set up with (own keys or the free sign-in).
+    let (api, creds) = if env("BUNGIE_API_KEY").is_empty() { desktop::saved(&dir) } else { (env("BUNGIE_API_KEY"), creds) };
+    let app = app::App::new(dir.clone(), api, creds);
     app.start();
     window::start(&app, || {});
     // Only a copy that will be started again may stop for an update.

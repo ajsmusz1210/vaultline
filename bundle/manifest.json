@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "vaultline",
   "display_name": "Vaultline",
-  "version": "0.14.3",
+  "version": "0.14.4",
   "description": "Your live Destiny 2 gear, god rolls, builds and a vault window, for Claude.",
   "long_description": "Reads your characters and vault straight from Bungie, compares rolls with what players run right now, shows your vault in its own window with marks for PvE, PvP and shard, and remembers your builds. Claude changes nothing in game until you approve a plan.\n\nData: Bungie.net, 48klocs' DIM wish list, Clarity (d2clarity.com), devinamar/d2-perk-popularity. Not affiliated with Bungie.",
   "author": {

@@ -118,6 +118,9 @@ fn purge_window_and_guide() {
     assert!(t.contains("copies)") && t.contains("Test Pistol"), "{t}");
     assert!(good(&app, "open_app", json!({})).contains("http://127.0.0.1:48128/?k="));
     assert!(good(&app, "guide", json!({"topic":"champions"})).contains("Unstoppable: Aggressive"));
+    for (t, has) in [("armor", "Powerhouse Weapons+Super"), ("mods", "Armor Charge"), ("weapons", "Tier 5"), ("ammo", "Heavy Ammo Finder"), ("boss", "final blows"), ("stats", "+45% Super damage")] {
+        assert!(good(&app, "guide", json!({"topic": t})).contains(has), "{t}");
+    }
     assert!(tool(&app, "guide", json!({"topic":"cooking"})).0.contains("Topics: stats"));
 }
 

@@ -1,6 +1,6 @@
 [package]
 name = "vaultline"
-version = "0.14.3"
+version = "0.14.4"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
